@@ -1,0 +1,54 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title> Web Wallpaper </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" [fullscreen]="true">
+  <form [formGroup]="wallpaperForm" (ngSubmit)="setWallpaper()" novalidate>
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Webseite als Hintergrund</ion-card-title>
+        <ion-card-subtitle>Gib eine gültige URL ein</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item lines="full" class="custom-item">
+          <ion-label position="stacked" color="primary" class="custom-label">
+            Webseite-URL
+          </ion-label>
+          <ion-input
+            formControlName="url"
+            type="url"
+            inputmode="url"
+            placeholder="https://example.com"
+            clearInput
+            class="custom-input"
+            required
+          >
+          </ion-input>
+        </ion-item>
+        <ion-note
+          color="danger"
+          *ngIf="url?.invalid && (url?.dirty || url?.touched)"
+        >
+          Bitte gib eine gültige URL mit http:// oder https:// ein.
+        </ion-note>
+        <ion-button
+          expand="block"
+          color="success"
+          class="ion-margin-top custom-button"
+          [disabled]="wallpaperForm.invalid"
+          type="submit"
+        >
+          Als Wallpaper setzen
+        </ion-button>
+        <ion-text color="primary">
+          <p *ngIf="status" class="ion-margin-top">{{ status }}</p>
+        </ion-text>
+      </ion-card-content>
+    </ion-card>
+  </form>
+  <ion-button expand="block" (click)="goToSettings()" fill="outline">
+    Einstellungen
+  </ion-button>
+</ion-content>

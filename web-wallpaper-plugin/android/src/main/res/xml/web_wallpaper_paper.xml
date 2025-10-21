@@ -1,0 +1,6 @@
+<wallpaper
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity=""
+    android:thumbnail="@drawable/web_wallpaper_icon"
+    android:author="@string/wallpaper_author"
+    android:description="@string/wallpaper_description" />

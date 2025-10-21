@@ -1,0 +1,50 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Wallpaper-Einstellungen</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Interaktivität</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="full">
+        <ion-toggle 
+          [(ngModel)]="settings.touchEventsEnabled"
+          (ionChange)="onTouchEventsToggle($event)"
+          labelPlacement="start">
+          Touch-Events aktivieren
+        </ion-toggle>
+      </ion-item>
+      <ion-note color="medium">
+        {{ settings.touchEventsEnabled 
+          ? 'Webseite ist interaktiv bedienbar (Buttons, Links, Scrollen)' 
+          : 'Webseite ist nur zur Anzeige (keine Bedienung möglich)' }}
+      </ion-note>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Aktuelle URL</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-note color="medium">
+        {{ settings.currentUrl }}
+      </ion-note>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button 
+    expand="block" 
+    fill="outline" 
+    color="danger"
+    (click)="resetSettings()">
+    Einstellungen zurücksetzen
+  </ion-button>
+</ion-content>

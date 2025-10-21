@@ -1,0 +1,29 @@
+ion-card {
+  margin-bottom: 16px;
+  
+  ion-card-header {
+    padding-bottom: 8px;
+  }
+  
+  ion-card-title {
+    font-size: 1.2em;
+    font-weight: 600;
+  }
+}
+
+ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  margin-bottom: 8px;
+}
+
+ion-note {
+  margin: 8px 16px 16px 16px;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+ion-toggle {
+  --handle-width: 26px;
+  --handle-height: 26px;
+}
